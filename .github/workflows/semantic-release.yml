@@ -16,6 +16,10 @@ on: # yamllint disable-line rule:truthy
 permissions:
     contents: "read" # for checkout
 
+concurrency:
+    group: "${{ github.workflow }}-${{ github.ref }}"
+    cancel-in-progress: false
+
 jobs:
     semantic-release:
         name: "Semantic Release"
